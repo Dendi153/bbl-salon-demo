@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBL — салон краси Beauty Blonde Lady · Київ, вул. Ревуцького, 15</title>
+<meta name="description" content="Салон краси BBL у Києві: стрижки, фарбування та відновлення волосся, трихологія, манікюр, педикюр. Вул. Ревуцького, 15. Щодня 10:00–21:00. Тел. 097 170 30 30.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* палітра від логотипу: мазок #FEDBBB, текст #242221 */
+    --peach:#E3C09E;      /* мазок логотипу, трохи приглушений */
+    --peach-soft:#E2CAB1; /* бежеві секції */
+    --cream:#E9D5C0;      /* фон сторінки — бежевий у тон логотипу */
+    --card:#F0E0CF;       /* картки — теж беж, без білого */
+    --ink:#3B332D;        /* м'який темно-коричневий замість чорного */
+    --muted:#5F4B3E;
+    --line:#D8BEA3;
+    --accent:#7E5530;     /* теплий карамельний */
+    --radius:18px;
+    --wrap:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-size:17.5px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+  h2{font-size:clamp(38px,4.8vw,58px);margin-bottom:16px}
+  .eyebrow{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px;display:block}
+  .lead{color:var(--muted);max-width:620px;font-size:19px}
+  section{padding:96px 0}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);transition:transform .2s,background .2s,color .2s;cursor:pointer;background:none;font-family:inherit}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:var(--accent);border-color:var(--accent)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:18px;height:18px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(233,213,192,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{font-family:"Marck Script",cursive;font-size:34px;line-height:1;position:relative;padding:2px 10px}
+  .brand-mark::before{content:"";position:absolute;inset:8px -4px 4px;background:var(--peach);border-radius:40% 60% 45% 55%/60% 40% 60% 40%;z-index:-1;transform:rotate(-3deg)}
+  .brand small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .menu{display:flex;gap:30px;list-style:none}
+  .menu a{text-decoration:none;font-size:16.5px;font-weight:500;color:var(--muted);transition:color .2s}
+  .menu a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .nav-phone{font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .nav .btn{padding:11px 20px}
+  .burger{display:none;width:44px;height:44px;border:none;background:none;cursor:pointer}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+
+  /* hero */
+  .hero{padding:56px 0 96px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(48px,6.6vw,88px);margin-bottom:22px}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .lead{margin-bottom:34px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
+  .facts{display:flex;gap:36px;flex-wrap:wrap}
+  .fact b{display:block;font-family:"Cormorant Garamond",serif;font-size:38px;line-height:1}
+  .fact span{font-size:14.5px;color:var(--muted)}
+  .hero-art{position:relative;aspect-ratio:4/5;border-radius:220px 220px var(--radius) var(--radius);background:linear-gradient(160deg,var(--peach-soft),var(--peach));display:grid;place-items:center;overflow:hidden}
+  .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero-art .big{font-family:"Marck Script",cursive;font-size:clamp(110px,15vw,190px);line-height:1;transform:rotate(-6deg)}
+  .hero-art .stroke{position:absolute;width:120%;height:34%;left:-10%;top:52%;background:#fff;opacity:.35;border-radius:50%;transform:rotate(-8deg)}
+  .hero-art .tag{position:absolute;bottom:26px;left:26px;right:26px;background:var(--card);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;box-shadow:0 10px 30px rgba(90,70,50,.10)}
+  .tag .dot{width:9px;height:9px;border-radius:50%;background:#4CAF7A;display:inline-block;margin-right:8px}
+  .tag a{font-weight:700;text-decoration:none;color:var(--accent);white-space:nowrap}
+
+  /* directions */
+  .dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .dir{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:transform .25s,box-shadow .25s;cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .dir:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(90,70,50,.08)}
+  .dir .ic{width:52px;height:52px;border-radius:50%;background:var(--peach-soft);display:grid;place-items:center;margin-bottom:18px}
+  .dir .ic svg{width:24px;height:24px;stroke:var(--accent)}
+  .dir h3{font-size:28px;margin-bottom:6px}
+  .dir p{font-size:16px;color:var(--muted)}
+  .dir .from{margin-top:14px;font-weight:700;font-size:16px}
+
+  /* prices */
+  #prices{background:var(--peach-soft)}
+  .price-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+  .search{position:relative;min-width:280px}
+  .search input{width:100%;padding:13px 16px 13px 44px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);font:inherit;font-size:16.5px;outline:none;transition:border-color .2s}
+  .search input:focus{border-color:var(--accent)}
+  .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;scrollbar-width:thin}
+  .tab{flex:none;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:none;font:inherit;font-size:15.5px;font-weight:500;cursor:pointer;color:var(--muted);transition:.2s;white-space:nowrap}
+  .tab:hover{border-color:var(--ink);color:var(--ink)}
+  .tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .cat{margin-bottom:36px}
+  .cat h3{font-size:31px;margin-bottom:8px;display:flex;align-items:baseline;gap:12px}
+  .cat h3 small{font-family:Manrope,sans-serif;font-size:14px;color:var(--muted);font-weight:500}
+  .rows{columns:2;column-gap:48px}
+  .row{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px dashed var(--line);break-inside:avoid}
+  .row .n{flex:1}
+  .row .d{font-size:14.5px;color:var(--muted);white-space:nowrap}
+  .row .p{font-weight:700;white-space:nowrap;min-width:84px;text-align:right}
+  .empty{color:var(--muted);padding:30px 0}
+  .price-note{margin-top:10px;font-size:15.5px;color:var(--muted)}
+
+  /* team */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .member{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;text-align:center}
+  .member img{width:116px;height:116px;border-radius:50%;object-fit:cover;margin:0 auto 18px;border:5px solid var(--peach-soft)}
+  .member h3{font-size:30px}
+  .member .role{color:var(--accent);font-weight:600;font-size:15.5px;margin:4px 0 12px}
+  .member p{font-size:16px;color:var(--muted);margin-bottom:20px}
+  .member .btn{padding:11px 22px;font-size:15.5px}
+
+  /* gallery */
+  #works{background:var(--peach-soft)}
+  #works .tabs{margin:30px 0 0}
+  #works .tab{background:rgba(240,224,207,.6)}
+  #works .tab.active{background:var(--ink)}
+  .tab sup{font-size:12px;opacity:.6;margin-left:3px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+  .gallery .g{aspect-ratio:4/5;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(150deg,var(--card),var(--peach));cursor:zoom-in;border:none;padding:0;animation:gIn .45s ease both}
+  @keyframes gIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .gallery .g .cap{position:absolute;left:10px;bottom:10px;background:rgba(240,224,207,.92);color:var(--ink);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
+  .gallery .g:hover .cap,.gallery .g:focus-visible .cap{opacity:1;transform:none}
+  .more{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(20,16,14,.92);display:none;align-items:center;justify-content:center;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:min(92vw,900px);max-height:86vh;border-radius:12px;object-fit:contain}
+  .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer;display:grid;place-items:center}
+  .lb button:hover{background:rgba(255,255,255,.25)}
+  .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;transform:translateY(-50%)}.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+  .lb .lc{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px;opacity:.8}
+  .gallery .g img{width:100%;height:100%;object-fit:cover;object-position:center 25%;transition:transform .5s}
+  .gallery .g:hover img{transform:scale(1.05)}
+  .works-foot{margin-top:30px;display:flex;justify-content:center}
+
+  /* reviews */
+  .rev-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .rev-grid{columns:3;column-gap:22px;margin-top:40px}
+  .rev{break-inside:avoid;margin-bottom:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 28px 24px;position:relative}
+  .rev::before{content:"\201C";position:absolute;top:6px;right:22px;font-family:"Cormorant Garamond",serif;font-size:90px;line-height:1;color:var(--peach)}
+  .rev .stars{color:#C9A26B;letter-spacing:3px;font-size:17px;margin-bottom:12px}
+  .rev q{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.35;font-weight:500;quotes:none;margin-bottom:20px}
+  .rev .who{display:flex;align-items:center;gap:12px}
+  .rev .av{width:44px;height:44px;border-radius:50%;background:var(--peach-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+  .rev .who b{display:block;font-size:16px}
+  .rev .who span{font-size:14px;color:var(--muted)}
+  .rev-note{font-size:15px;color:var(--muted);margin-top:4px}
+
+  /* contacts */
+  .contacts{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+  .c-card{background:#4A3F37;color:#fff;border-radius:var(--radius);padding:44px 40px;display:flex;flex-direction:column;gap:26px}
+  .c-card h2{color:#fff}
+  .c-item span{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--peach);margin-bottom:4px}
+  .c-item a,.c-item p{font-size:22px;text-decoration:none;font-weight:500}
+  .c-card .btn{background:var(--peach);border-color:var(--peach);color:var(--ink);align-self:flex-start;margin-top:auto}
+  .c-card .btn:hover{background:var(--card);border-color:var(--card)}
+  .map{border-radius:var(--radius);overflow:hidden;min-height:420px;border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;border:0;min-height:420px;filter:saturate(.55) sepia(.12)}
+
+  footer{padding:34px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .fab{display:none;position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+  .fab svg{width:24px;height:24px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:980px){
+    .menu{position:fixed;inset:76px 0 auto 0;background:var(--cream);flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
+    .menu.open{transform:none}
+    .menu a{display:block;padding:14px 0;font-size:18px;color:var(--ink);border-bottom:1px solid var(--line)}
+    .burger{display:block}
+    .nav-phone{display:none}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-art{max-width:440px;width:100%;margin:0 auto}
+    .dirs{grid-template-columns:repeat(2,1fr)}
+    .team{grid-template-columns:1fr 1fr}
+    .rows{columns:1}
+    .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+    .gallery .g .cap{opacity:1;transform:none;font-size:11px;padding:4px 9px}
+    .contacts{grid-template-columns:1fr}
+    .rev-grid{columns:2}
+    .fab{display:grid}
+  }
+  @media (max-width:560px){
+    section{padding:72px 0}
+    .nav .btn{display:none}
+    .dirs,.team{grid-template-columns:1fr}
+    .rev-grid{columns:1}
+    .row{flex-wrap:wrap}
+    .row .n{flex-basis:100%}
+    .row .p{margin-left:auto}
+    .search{min-width:0;width:100%}
+    .c-card{padding:34px 26px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="BBL — на початок">
+      <span class="brand-mark">BBL</span>
+      <small>салон краси</small>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Послуги</a></li>
+      <li><a href="#prices">Ціни</a></li>
+      <li><a href="#team">Майстри</a></li>
+      <li><a href="#works">Роботи</a></li>
+      <li><a href="#reviews">Відгуки</a></li>
+      <li><a href="#contacts">Контакти</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+380971703030">097 170 30 30</a>
+      <a class="btn btn-dark" href="https://n821699.alteg.io/company/75188/personal/menu" target="_blank" rel="noopener">Записатися</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Beauty Blonde Lady · Київ</span>
+        <h1>Волосся, яке <em>хочеться</em> торкатися</h1>
+        <p class="lead">Фарбування та відновлення волосся, трихологія, стрижки, манікюр і педикюр — для жінок, чоловіків і дітей. Затишний салон на вулиці Ревуцького.</p>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="https://n821699.alteg.io/company/75188/personal/menu" target="_blank" rel="noopener">
+            Записатися онлайн
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:+380971703030">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            097 170 30 30
+          </a>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>10–21</b><span>щодня</span></div>
+          <div class="fact"><b id="svcCount">100+</b><span>послуг у прайсі</span></div>
+          <div class="fact"><b>від 150 ₴</b><span>вартість послуг</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <img src="img/gallery/color-1.jpg" alt="Блонд і локони — робота салону BBL">
+        <div class="tag"><span><span class="dot"></span><span id="openState">Працюємо щодня 10:00–21:00</span></span><a href="#contacts">Як дістатися →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <span class="eyebrow reveal">Напрямки</span>
+      <h2 class="reveal">Що ми робимо</h2>
+      <p class="lead reveal">Натисніть на напрямок — і перейдете одразу до потрібного розділу прайсу.</p>
+      <div class="dirs">
+        <button class="dir reveal" data-go="Фарбування волосся Lady">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2.7s-6 6.8-6 11.3a6 6 0 0 0 12 0c0-4.5-6-11.3-6-11.3z"/></svg></div>
+          <h3>Фарбування</h3><p>Тонування, мелірування, освітлення, балаяж, шатуш, омбре</p><div class="from">від 700 ₴</div>
+        </button>
+        <button class="dir reveal" data-go="Стрижка Lady">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
+          <h3>Стрижки й укладки</h3><p>Жіночі, чоловічі та дитячі стрижки, гарячі ножиці, вечірні зачіски</p><div class="from">від 250 ₴</div>
+        </button>
+        <button class="dir reveal" data-go="Відновлення волосся та лікування шкіри голови">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Відновлення</h3><p>Трихологія, LaminoPLEX, LISAPLEX, пілінг шкіри голови</p><div class="from">від 150 ₴</div>
+        </button>
+        <button class="dir reveal" data-go="Манікюр Lady">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 21V9a3 3 0 0 1 6 0v12M9 13h6"/><path d="M7 21h10"/></svg></div>
+          <h3>Нігтьовий сервіс</h3><p>Манікюр, педикюр, гель-лак, дизайн, парафінотерапія</p><div class="from">від 30 ₴</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="price-head">
+        <div>
+          <span class="eyebrow">Прайс</span>
+          <h2>Послуги та ціни</h2>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Знайти послугу, напр. «тонування»" autocomplete="off">
+        </label>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="list"></div>
+      <p class="price-note">Тривалість орієнтовна. Остаточна вартість залежить від довжини та густоти волосся і витрати матеріалів — уточнюйте в адміністратора.</p>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <span class="eyebrow reveal">Команда</span>
+      <h2 class="reveal">Наші майстри</h2>
+      <p class="lead reveal">Обирайте майстра й зручний час онлайн — запис підтверджується одразу.</p>
+      <div class="team">
+        <div class="member reveal">
+          <img src="img/tetiana.jpg" alt="Тетяна Тесовська">
+          <h3>Тетяна Тесовська</h3>
+          <div class="role">Перукар-колорист</div>
+          <p>Стрижки, складні фарбування, тонування та відновлення волосся.</p>
+          <a class="btn btn-ghost" href="https://n821699.alteg.io/company/75188/personal/select-master" target="_blank" rel="noopener">Записатися</a>
+        </div>
+        <div class="member reveal">
+          <img src="img/oksana.png" alt="Оксана Рилова">
+          <h3>Оксана Рилова</h3>
+          <div class="role">Майстер манікюру</div>
+          <p>Манікюр і педикюр, покриття гель-лаком, дизайн, догляд за руками й стопами.</p>
+          <a class="btn btn-ghost" href="https://n821699.alteg.io/company/75188/personal/select-master" target="_blank" rel="noopener">Записатися</a>
+        </div>
+        <div class="member reveal">
+          <img src="img/tatiana.png" alt="Тетяна Губарева">
+          <h3>Тетяна Губарева</h3>
+          <div class="role">Адміністратор</div>
+          <p>Допоможе підібрати послугу й майстра, відповість на питання щодо запису.</p>
+          <a class="btn btn-ghost" href="tel:+380971703030">Зателефонувати</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <span class="eyebrow reveal">Портфоліо</span>
+      <h2 class="reveal">Наші роботи</h2>
+      <p class="lead reveal">Фарбування, стрижки для дорослих і дітей, укладки, манікюр, брови — реальні роботи наших майстрів. Більше — в Instagram @beauty_blonde_lady.</p>
+      <div class="tabs" id="gTabs" role="tablist"></div>
+      <div class="gallery" id="gallery"></div>
+      <div class="works-foot more">
+        <button class="btn btn-ghost" id="gMore" type="button">Показати ще</button>
+        <a class="btn btn-dark" href="https://www.instagram.com/beauty_blonde_lady/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+          Дивитися в Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="rev-head">
+        <div>
+          <span class="eyebrow reveal">Відгуки</span>
+          <h2 class="reveal">Що кажуть клієнти</h2>
+          <p class="lead reveal">Справжні відгуки з Google Maps і сервісу онлайн-запису — подаємо мовою оригіналу.</p>
+        </div>
+        <a class="btn btn-ghost reveal" href="https://www.google.com/maps/search/?api=1&query=BeautyBlondeLady%20%D0%B2%D1%83%D0%BB.%20%D0%A0%D0%B5%D0%B2%D1%83%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2015%20%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">Усі відгуки в Google</a>
+      </div>
+      <div class="rev-grid">
+        <figure class="rev reveal">
+          <div class="stars" aria-label="5 з 5">★★★★★</div>
+          <q>Очень круто постригли)) доступные цены)) рассказали про акции)) хочу отметить очень приятная комфортная обстановка, такое ощущение что у лучших друзей в гостях ))) РЕКОМЕНДУЮ в этом районе точно лучший салон!!!</q>
+          <figcaption class="who"><span class="av">С</span><div><b>Сергей В.</b><span>Google Maps</span></div></figcaption>
+        </figure>
+        <figure class="rev reveal">
+          <div class="stars" aria-label="5 з 5">★★★★★</div>
+          <q>Дякую за те що у мене нарешті зачіска мрії.</q>
+          <figcaption class="who"><span class="av">А</span><div><b>Альона</b><span>Онлайн-запис · 29.10.2023 · майстер Тетяна</span></div></figcaption>
+        </figure>
+        <figure class="rev reveal">
+          <div class="stars" aria-label="5 з 5">★★★★★</div>
+          <q>Впервые посетила этот салон и попробовала стрижку горячими ножницами. Мастер Татьяна-профессионал, очень довольна результатом и благодарна за полезные советы. Рекомендую!</q>
+          <figcaption class="who"><span class="av">A</span><div><b>Alina AK</b><span>Google Maps</span></div></figcaption>
+        </figure>
+        <figure class="rev reveal">
+          <div class="stars" aria-label="5 з 5">★★★★★</div>
+          <q>найкращий майстер!🫶</q>
+          <figcaption class="who"><span class="av">О</span><div><b>Ольга К.</b><span>Онлайн-запис · 30.03.2025 · майстер Оксана</span></div></figcaption>
+        </figure>
+        <figure class="rev reveal">
+          <div class="stars" aria-label="5 з 5">★★★★★</div>
+          <q>Отличный мастер маникюра. Комбинированное аппаратное + обрезное без откисания. Большой ассортимент гель лаков.</q>
+          <figcaption class="who"><span class="av">I</span><div><b>Iryna R.</b><span>Google Maps</span></div></figcaption>
+        </figure>
+        <figure class="rev reveal">
+          <div class="stars" aria-label="5 з 5">★★★★★</div>
+          <q>Професіонал своєї справи і найкращій майстер.</q>
+          <figcaption class="who"><span class="av">А</span><div><b>Альона</b><span>Онлайн-запис · 29.10.2023 · майстер Оксана</span></div></figcaption>
+        </figure>
+        <figure class="rev reveal">
+          <div class="stars" aria-label="5 з 5">★★★★★</div>
+          <q>Стильный салон, хорошие специалисты, удобное расположение.</q>
+          <figcaption class="who"><span class="av">Р</span><div><b>Руслана У.</b><span>Google Maps</span></div></figcaption>
+        </figure>
+      </div>
+      <p class="rev-note">Були в нас? Будемо вдячні за ваш відгук — <a href="https://www.google.com/maps/search/?api=1&query=BeautyBlondeLady%20%D0%B2%D1%83%D0%BB.%20%D0%A0%D0%B5%D0%B2%D1%83%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2015%20%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">залиште його в Google</a>.</p>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap contacts">
+      <div class="c-card reveal">
+        <div>
+          <span class="eyebrow" style="color:var(--peach)">Контакти</span>
+          <h2>Чекаємо на вас</h2>
+        </div>
+        <div class="c-item"><span>Адреса</span><p>Київ, вул. Ревуцького, 15</p></div>
+        <div class="c-item"><span>Телефон</span><a href="tel:+380971703030">+380 97 170 30 30</a></div>
+        <div class="c-item"><span>Графік</span><p>Щодня, 10:00 – 21:00</p></div>
+        <div class="c-item"><span>Instagram</span><a href="https://www.instagram.com/beauty_blonde_lady/" target="_blank" rel="noopener">@beauty_blonde_lady</a></div>
+        <a class="btn" href="https://n821699.alteg.io/company/75188/personal/menu" target="_blank" rel="noopener">Записатися онлайн</a>
+      </div>
+      <div class="map reveal">
+        <iframe title="BBL на карті" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=50.4168437,30.6438676&z=16&hl=uk&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> BBL · Beauty Blonde Lady — салон краси</span>
+    <span>Київ, вул. Ревуцького, 15 · <a href="tel:+380971703030">097 170 30 30</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото">
+  <button class="x" type="button" aria-label="Закрити">×</button>
+  <button class="pv" type="button" aria-label="Попереднє фото">‹</button>
+  <img alt="">
+  <button class="nx" type="button" aria-label="Наступне фото">›</button>
+  <div class="lc"></div>
+</div>
+
+<a class="fab" href="tel:+380971703030" aria-label="Зателефонувати">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+</a>
+
+<script>
+/* Прайс узято з онлайн-запису салону (Altegio). Формат рядка: назва | тривалість | ціна */
+const PRICE = {
+"Стрижка Lady": `
+Стрижка жіноча, 1 довжина|1 год|700
+Стрижка жіноча, 2 довжина|1 год|750
+Стрижка жіноча, 3 довжина|1 год 15 хв|800
+Стрижка жіноча, 4 довжина|1 год 30 хв|900
+Стрижка жіноча, 5 довжина|1 год 30 хв|1 100
+Стрижка гарячими ножицями, 2–3 довжина|1 год 30 хв|1 200
+Стрижка гарячими ножицями, 4–5 довжина|1 год 30 хв|1 600
+Стрижка кінчиків волосся (без миття)|1 год|750 – 800
+Стрижка чубчика|15 хв|300`,
+"Стрижка Man": `
+Стрижка чоловіча модельна|1 год|600
+Стрижка чоловіча під насадку|45 хв|500
+Стрижка бороди|30 хв|250
+Пілінг шкіри голови|5 хв|150`,
+"Укладання Lady": `
+Укладання на браш, 1 довжина|1 год|650
+Укладання на браш, 2 довжина|1 год|700
+Укладання на браш, 3 довжина|1 год 15 хв|750
+Укладання на браш, 4 довжина|1 год 20 хв|800
+Укладання на браш, 5 довжина|1 год 30 хв|850
+Укладання Lux локони, 2–3 довжина|1 год 30 хв|1 000
+Укладання Lux локони, 4–5 довжина|2 год|1 500
+Вечірня зачіска, 2–3 довжина|1 год 40 хв|1 500
+Вечірня зачіска, 4–5 довжина|2 год 15 хв|2 000
+Плетіння колосків|50 хв|700 – 1 000
+Укладка без укладальних засобів|30 хв|від 600
+Пробний варіант зачіски|1 год|1 300`,
+"Фарбування волосся Lady": `
+Фарбування коріння|50 хв|850
+Освітлення прикореневої зони|1 год|850
+Фарбування коріння фарбником клієнта|40 хв|700
+Фарбування в один тон, 1 довжина|1 год|1 000
+Фарбування в один тон, 2 довжина|1 год 15 хв|1 050
+Фарбування в один тон, 3 довжина|1 год 20 хв|1 200
+Фарбування в один тон, 4 довжина|1 год 30 хв|1 300
+Фарбування в один тон, 5 довжина|1 год 40 хв|1 500
+Фарбування фарбою клієнта, 1 довжина|1 год|750
+Фарбування фарбою клієнта, 2 довжина|1 год 15 хв|900
+Фарбування фарбою клієнта, 3 довжина|1 год 20 хв|1 000
+Фарбування фарбою клієнта, 4 довжина|1 год 30 хв|1 300
+Тонування волосся, 1 довжина|1 год|850
+Тонування волосся, 2 довжина|1 год 15 хв|1 050
+Тонування волосся, 3 довжина|1 год 20 хв|1 250
+Тонування волосся, 4 довжина|1 год 30 хв|1 500
+Тонування волосся, 5 довжина|1 год 40 хв|1 700
+Мелірування, 2 довжина|1 год 50 хв|1 700
+Мелірування, 3 довжина|2 год 25 хв|1 900
+Мелірування, 4 довжина|3 год|2 100
+Мелірування часткове, 1 довжина|1 год|1 000
+Мелірування часткове, 2 довжина|1 год 20 хв|1 500
+Мелірування часткове, 3 довжина|1 год 35 хв|1 600
+Мелірування часткове, 4 довжина|1 год 40 хв|1 800
+Мелірування часткове, 5 довжина|1 год 50 хв|2 100
+Прикореневе мелірування (до 3 см)|1 год 30 хв|1 500
+Колір + догляд за 20 хв, 1 довжина|45 хв|450
+Колір + догляд за 20 хв, 2 довжина|45 хв|600
+Колір + догляд за 20 хв, 3 довжина|45 хв|700
+Колір + догляд за 20 хв, 4 довжина|45 хв|900
+Освітлення LIGHT, 1 довжина|1 год 10 хв|800
+Освітлення LIGHT, 2 довжина|1 год 20 хв|900
+Освітлення LIGHT, 3 довжина|1 год 40 хв|1 000
+Освітлення LIGHT, 4 довжина|1 год 50 хв|1 250
+Освітлення LIGHT, 5 довжина|2 год|1 350
+Складна техніка (шатуш, омбре, балаяж), 2 довжина|3 год 20 хв|5 500
+Складна техніка (шатуш, омбре, балаяж), 3 довжина|4 год 30 хв|6 500
+Складна техніка (шатуш, омбре, балаяж), 4 довжина|6 год|7 500
+БІО-завивка, 2 довжина|2 год 30 хв|4 000
+БІО-завивка, 4 довжина|3 год 30 хв|5 000
+Тест пасма|1 год|250`,
+"Фарбування Man": `
+Камуфлювання бороди|1 год|450
+Камуфлювання волосся|1 год|900`,
+"Відновлення волосся та лікування шкіри голови": `
+LaminoPLEX|1 год|500 – 600
+LISAPLEX + LAMELLAR догляд для волосся|30 хв|600 – 700
+Пілінг шкіри голови|15 хв|150`,
+"Манікюр Lady": `
+Манікюр комплекс (манікюр, зняття, покриття)|2 год|800
+Манікюр комплекс (манікюр, зняття, френч або дизайн)|2 год 40 хв|900
+Манікюр жіночий комбінований|1 год|400
+Зняття гель-лаку|30 хв|150
+Зняття звичайного лаку|15 хв|70
+Моделювання нігтьової пластини (опил)|1 год|200
+Покриття звичайним лаком|40 хв|200
+Покриття гель-лаком|1 год|370
+Покриття з дизайном|1 год 20 хв|450
+Стрази (1 шт)|15 хв|30
+Укріплення нігтьової пластини|1 год|200
+Ремонт 1 нігтя|20 хв|90
+Парафінотерапія холодна для рук|1 год|250
+Догляд з крем-свічкою та скрабом JD|1 год|300
+Скраб для рук|15 хв|80
+Крем для рук|15 хв|80`,
+"Манікюр Man": `
+Манікюр чоловічий комбінований|1 год 20 хв|500
+Парафінотерапія для рук|1 год|300
+Догляд з крем-свічкою та скрабом JD|1 год|300
+Скраб для рук|15 хв|100`,
+"Педикюр Lady": `
+Педикюр комплекс (зняття, педикюр, покриття)|2 год 20 хв|950
+Педикюр комплекс (педикюр, зняття, френч або дизайн)|2 год 40 хв|1 050
+Педикюр жіночий комбінований|1 год 15 хв|600
+Педикюр жіночий частковий (пальчики або п'яти)|1 год|450
+Покриття лаком|40 хв|200
+Покриття гель-лаком|1 год|370
+Покриття з дизайном|1 год 15 хв|450
+Стрази (1 шт)|15 хв|29
+Зняття гель-лаку|30 хв|130
+Зняття лаку|15 хв|70
+Парафінотерапія холодна для ніг|1 год|300
+Скраб для ніг|1 год|100
+Ремонт 1 нігтя|30 хв|90
+Масаж стоп|30 хв|250`,
+"Педикюр Man": `
+Педикюр чоловічий комбінований|1 год 20 хв|700
+Педикюр чоловічий частковий|1 год|550
+Скраб для ніг|15 хв|100
+Парафінотерапія холодна для ніг|1 год|300`,
+"Брови та вії Lady": `
+Оформлення брів|15 хв|200
+Фарбування брів|20 хв|300
+Фарбування вій|20 хв|200
+Фарбування вій хною|1 год|250`,
+"Брови Man": `
+Фарбування брів|1 год|400
+Оформлення брів|30 хв|350`,
+"Children": `
+Стрижка дитяча|40 хв|500 – 550
+Стрижка кінчиків волосся дитяча|30 хв|500
+Стрижка чубчика (до 12 років)|15 хв|200
+Плетіння косичок|1 год|600
+Зачіска дитяча|1 год 30 хв|800
+Манікюр дитячий (до 12 років)|45 хв|200
+Покриття нігтів лаком|40 хв|150
+Зняття лаку|15 хв|70`
+};
+
+const cats = Object.entries(PRICE).map(([name, txt]) => ({
+  name,
+  items: txt.trim().split('\n').map(l => { const [n,d,p] = l.split('|'); return {n,d,p}; })
+}));
+const total = cats.reduce((s,c)=>s+c.items.length,0);
+document.getElementById('svcCount').textContent = total;
+
+const tabsEl = document.getElementById('tabs'), listEl = document.getElementById('list'), q = document.getElementById('q');
+let active = 'Усі';
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+['Усі', ...cats.map(c=>c.name)].forEach(name => {
+  const b = document.createElement('button');
+  b.className = 'tab' + (name===active?' active':''); b.textContent = name; b.setAttribute('role','tab');
+  b.onclick = () => { active = name; q.value=''; render(); };
+  tabsEl.appendChild(b);
+});
+function render(){
+  const term = q.value.trim().toLowerCase();
+  [...tabsEl.children].forEach(b => b.classList.toggle('active', !term && b.textContent===active));
+  const html = cats
+    .filter(c => term || active==='Усі' || c.name===active)
+    .map(c => {
+      const items = c.items.filter(i => !term || i.n.toLowerCase().includes(term));
+      if (!items.length) return '';
+      return `<div class="cat"><h3>${esc(c.name)} <small>${items.length}</small></h3><div class="rows">${
+        items.map(i=>`<div class="row"><span class="n">${esc(i.n)}</span><span class="d">${esc(i.d)}</span><span class="p">${esc(i.p)}${/^\d/.test(i.p)||i.p.startsWith('від')?' ₴':''}</span></div>`).join('')
+      }</div></div>`;
+    }).join('');
+  listEl.innerHTML = html || '<p class="empty">Нічого не знайдено. Зателефонуйте нам — підкажемо: 097 170 30 30</p>';
+}
+q.addEventListener('input', render);
+render();
+
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+  active = b.dataset.go; q.value=''; render();
+  [...tabsEl.children].find(t=>t.textContent===active)?.scrollIntoView({block:'nearest',inline:'center'});
+  document.getElementById('prices').scrollIntoView();
+});
+
+/* Галерея робіт (фото з Instagram салону). Щоб додати фото — покладіть файл у img/gallery/ і допишіть ім'я в потрібну категорію */
+const WORKS = {
+  color: {name:'Фарбування', files:['color-1','color-2','color-3','color-4','color-5','color-6']},
+  cut:   {name:'Стрижки',    files:['cut-1','cut-2','cut-3','cut-4','cut-5','cut-6']},
+  style: {name:'Укладки й зачіски', files:['style-1','style-2','style-3','style-4','style-5']},
+  kids:  {name:'Дитячі',     files:['kids-1','kids-2','kids-3','kids-4']},
+  men:   {name:'Чоловічі',   files:['men-1','men-2']},
+  nails: {name:'Манікюр',    files:['nails-1','nails-2','nails-3','nails-4','nails-5','nails-6','nails-7','nails-8']},
+  brows: {name:'Брови й вії', files:['brows-1','brows-2']}
+};
+// «Усі»: по черзі з кожної категорії, щоб було різноманітно
+const ALL = []; { const keys = Object.keys(WORKS); const max = Math.max(...keys.map(k=>WORKS[k].files.length));
+  for (let i=0;i<max;i++) keys.forEach(k => { const f = WORKS[k].files[i]; if (f) ALL.push({f, cat:WORKS[k].name}); }); }
+const STEP = 12;
+const gEl = document.getElementById('gallery'), gTabs = document.getElementById('gTabs'), gMore = document.getElementById('gMore');
+let gCat = 'all', gShown = STEP, gList = [];
+[['all','Усі',ALL.length], ...Object.entries(WORKS).map(([k,v])=>[k,v.name,v.files.length])].forEach(([k,label,n]) => {
+  const b = document.createElement('button');
+  b.className = 'tab' + (k===gCat?' active':''); b.type='button'; b.setAttribute('role','tab'); b.dataset.k = k;
+  b.innerHTML = `${label}<sup>${n}</sup>`;
+  b.onclick = () => { gCat = k; gShown = STEP; renderGallery(); };
+  gTabs.appendChild(b);
+});
+function renderGallery(){
+  gList = gCat==='all' ? ALL : WORKS[gCat].files.map(f => ({f, cat:WORKS[gCat].name}));
+  [...gTabs.children].forEach(b => b.classList.toggle('active', b.dataset.k===gCat));
+  gEl.innerHTML = gList.slice(0, gShown).map((w,i) =>
+    `<button class="g" type="button" data-i="${i}" style="animation-delay:${(i%STEP)*35}ms"><img src="img/gallery/${w.f}.jpg" alt="${w.cat} — робота салону BBL" loading="lazy"><span class="cap">${w.cat}</span></button>`).join('');
+  gMore.style.display = gList.length > gShown ? '' : 'none';
+}
+gMore.onclick = () => { gShown += STEP; renderGallery(); };
+renderGallery();
+
+/* Перегляд фото на весь екран */
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lc');
+let lbI = 0;
+const lbShow = i => { lbI = (i + gList.length) % gList.length; const w = gList[lbI]; lbImg.src = `img/gallery/${w.f}.jpg`; lbImg.alt = w.cat; lbCap.textContent = `${w.cat} · ${lbI+1} / ${gList.length}`; };
+gEl.addEventListener('click', e => { const g = e.target.closest('.g'); if (!g) return; lbShow(+g.dataset.i); lb.classList.add('open'); document.body.style.overflow='hidden'; });
+const lbClose = () => { lb.classList.remove('open'); document.body.style.overflow=''; };
+lb.querySelector('.x').onclick = lbClose;
+lb.querySelector('.pv').onclick = e => { e.stopPropagation(); lbShow(lbI-1); };
+lb.querySelector('.nx').onclick = e => { e.stopPropagation(); lbShow(lbI+1); };
+lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
+  if (e.key==='Escape') lbClose(); if (e.key==='ArrowLeft') lbShow(lbI-1); if (e.key==='ArrowRight') lbShow(lbI+1); });
+
+/* Статус «відкрито/зачинено» за київським часом */
+(function(){
+  const h = +new Intl.DateTimeFormat('uk-UA',{hour:'numeric',hour12:false,timeZone:'Europe/Kyiv'}).format(new Date());
+  document.getElementById('openState').textContent = (h>=10 && h<21) ? 'Зараз відчинено · до 21:00' : 'Зараз зачинено · відкриємось о 10:00';
+  if (!(h>=10 && h<21)) document.querySelector('.tag .dot').style.background = '#C9A28A';
+})();
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.onclick = () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
+menu.querySelectorAll('a').forEach(a => a.onclick = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); });
+
+const header = document.querySelector('header');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
